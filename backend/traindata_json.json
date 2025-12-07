@@ -1,0 +1,700 @@
+[
+    {
+        "QUESTION": "Show me all categories.",
+        "SQL": "SELECT * FROM categories;",
+        "SCHEMA": "categories: \n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\n"
+
+    },
+    {
+        "QUESTION": "What are the subcategories of 'Electronics'?",
+        "SQL": "SELECT category_name FROM categories WHERE parent_category_id = (SELECT category_id FROM categories WHERE category_name = 'Electronics');",
+        "SCHEMA" : "categories: \n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\n"
+    },
+    {
+        "QUESTION": "Find the category named 'Clothing'.",
+        "SQL": "SELECT * FROM categories WHERE category_name = 'Clothing';",
+        "SCHEMA": "categories: \n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\n"
+    },
+    {
+        "QUESTION": "List all parent categories.",
+        "SQL": "SELECT * FROM categories WHERE parent_category_id IS NULL;",
+        "SCHEMA": "categories: \n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\n"
+    },
+    {
+        "QUESTION": "Show me all available discounts.",
+        "SQL": "SELECT * FROM discounts;",
+        "SCHEMA": "discounts: \n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11\n)"
+    },
+    {
+        "QUESTION": "List all order that used discount along with discount code",
+        "SQL": "SELECT o.order_id, o.user_id, o.total_amount, d.discount_code FROM orders o JOIN discounts d ON o.order_id = d.discount_id;",
+        "SCHEMA": "discounts: \n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11\n)"
+
+    },
+    {
+        "QUESTION": "What is the discount for code 'SUMMER2024'?",
+        "SQL": "SELECT * FROM discounts WHERE discount_code = 'SUMMER2024';",
+        "SCHEMA": "discounts: \n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11\n)"
+
+    },
+    {
+        "QUESTION": "List all percentage-based discounts.",
+        "SQL": "SELECT * FROM discounts WHERE discount_type = 'percentage';",
+        "SCHEMA": "discounts: \n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11\n)"
+
+    },
+    {
+        "QUESTION": "Find discounts that expire after March 1, 2025.",
+        "SQL": "SELECT * FROM discounts WHERE end_date > '2025-03-01';",
+        "SCHEMA": "discounts: \n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11\n)"
+
+    },
+    {
+        "QUESTION": "What is the highest discount available?",
+        "SQL": "SELECT MAX(discount_value) FROM discounts;",
+        "SCHEMA": "discounts: \n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11\n)"
+
+    },
+    {
+        "QUESTION": "Show all orders placed by user 'john_doe'.",
+        "SQL": "SELECT * FROM orders WHERE user_id = (SELECT user_id FROM users WHERE username = 'tech_lover87');",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+    },
+    {
+        "QUESTION": "Find all orders with a total amount greater than $100.",
+        "SQL": "SELECT * FROM orders WHERE total_amount > 100;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "List all orders that are currently 'processing'.",
+        "SQL": "SELECT * FROM orders WHERE order_status = 'processing';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "How many orders were placed in January 2024?",
+        "SQL": "SELECT COUNT(*) FROM orders WHERE order_date BETWEEN '2024-01-01' AND '2024-01-31';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "Show me all cancelled orders.",
+        "SQL": "SELECT * FROM orders WHERE order_status = 'cancelled';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "What products are included in order ID 105?",
+        "SQL": "SELECT product_id, quantity FROM order_items WHERE order_id = 105;",
+        "SCHEMA": "order_itmes:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2),\n subtotal decimal(10,2)\n"
+
+    },
+    {
+        "QUESTION": "Find the total revenue from product 'iPhone 15'.",
+        "SQL": "SELECT SUM(subtotal) FROM order_items WHERE product_id = (SELECT product_id FROM products WHERE product_name = 'iPhone 15');",
+        "SCHEMA": "order_itmes:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2),\n subtotal decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Show all order items with quantity greater than 2.",
+        "SQL": "SELECT * FROM order_items WHERE quantity > 2;",
+        "SCHEMA": "order_itmes:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2),\n subtotal decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "List all products in the 'Electronics' category.",
+        "SQL": "SELECT * FROM products WHERE category = 'Electronics';",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+    },
+    {
+        "QUESTION": "Find the top-rated products with a rating above 4.5.",
+        "SQL": "SELECT * FROM products WHERE avg_rating > 4.5;",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION": "Show all products that are out of stock.",
+        "SQL": "SELECT * FROM products WHERE stock_quantity = 0;",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION": "Find the cheapest product in the 'Clothing' category.",
+        "SQL": "SELECT * FROM products WHERE category = 'Clothing' ORDER BY price ASC LIMIT 1;",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION": "Show me all products from the brand 'Nike'",
+        "SQL": "SELECT * FROM products WHERE brand = 'Nike';",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION": "Show me all active users.",
+        "SQL": "SELECT * FROM users WHERE account_status = 'active';",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the user with the highest total spent.",
+        "SQL": "SELECT * FROM users ORDER BY total_spent DESC LIMIT 1;",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "How many users registered in 2023?",
+        "SQL": "SELECT COUNT(*) FROM users WHERE registration_date BETWEEN '2023-01-01' AND '2023-12-31';",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Show me all users who haven't logged in for the last 6 months.",
+        "SQL": "SELECT * FROM users WHERE last_login < DATE_SUB(CURDATE(), INTERVAL 6 MONTH);",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the email of the user 'jane_doe'.",
+        "SQL": "SELECT email FROM users WHERE username = 'tech_lover87';",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Total no. of orders.",
+        "SQL": "SELECT COUNT(*) FROM orders;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "Total no. of categories.",
+        "SQL": "SELECT COUNT(*) FROM categories;",
+        "SCHEMA" : "categories: \n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\n"
+
+    },
+    {
+        "QUESTION": "Products which have highest rating.",
+        "SQL": "SELECT * FROM products ORDER BY avg_rating DESC LIMIT 1;",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION": " which product has lowest stock",
+        "SQL": "SELECT product_name FROM products WHERE stock_quantity = (SELECT MIN(stock_quantity) FROM products);",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION": "What are the unique payment methods in orders table.",
+        "SQL": "SELECT DISTINCT payment_method FROM orders;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "Which product has highest price",
+        "SQL": "SELECT * FROM products ORDER BY price DESC LIMIT 1;",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION": "how many orders are delivered",
+        "SQL": "SELECT COUNT(*) FROM orders WHERE order_status = 'delivered';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "what is highest price of order",
+        "SQL": "SELECT MAX(subtotal) FROM order_items;",
+        "SCHEMA": "order_itmes:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2),\n subtotal decimal(10,2)\n"
+
+    },
+    {
+        "QUESTION": "User who is inactive",
+        "SQL": "SELECT * FROM users WHERE account_status = 'inactive';",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+
+    },
+    {
+        "QUESTION": "Which user has spent highest amount.",
+        "SQL": "SELECT * FROM users ORDER BY total_spent DESC LIMIT 1;",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+
+    },
+    {
+        "QUESTION": "which user is second highest in total spent ",
+        "SQL": "SELECT * FROM users ORDER BY total_spent DESC LIMIT 1 OFFSET 1;",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+
+    },
+    {
+        "QUESTION": "which user spent lowest amount",
+        "SQL": "SELECT * FROM users ORDER BY total_spent ASC LIMIT 1;",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+
+    },
+    {
+        "QUESTION":"Find the most used discount code.",
+        "SQL": "SELECT discount_code, current_uses FROM discounts ORDER BY current_uses DESC LIMIT 1;",
+        "SCHEMA": "discounts: \n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11\n)"
+
+        
+    },
+    {
+        "QUESTION": "List products in descending order of price",
+        "SQL":"SELECT * FROM products ORDER BY price DESC;",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION": " Calculate the average price of all products",
+        "SQL":"SELECT AVG(price) AS average_price FROM products;",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },
+    {
+        "QUESTION":"Count the number of orders per user",
+        "SQL":"SELECT user_id, COUNT(*) AS total_orders FROM orders GROUP BY user_id;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION":"how much is the total revenue from completed orders?",
+        "SQL":"SELECT SUM(total_amount) AS total_revenue FROM orders WHERE order_status = 'delivered';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION":"find the most sold product?",
+        "SQL":"SELECT product_id, SUM(quantity) AS total_sold FROM order_items GROUP BY product_id ORDER BY total_sold DESC LIMIT 1;",
+        "SCHEMA": "order_itmes:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2),\n subtotal decimal(10,2)\n"
+
+    },
+    {
+        "QUESTION": "Get the most recently added category.",
+        "SQL": "SELECT * FROM categories ORDER BY category_id DESC LIMIT 1;",
+        "SCHEMA": "categories: \n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\n"
+    },
+    {
+        "QUESTION": "Find the email of the user 'emma smith'.",
+        "SQL": "SELECT email FROM users WHERE username = 'fashionista_queen';",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    }, 
+    {
+        "QUESTION": "Find the email of the user 'michael chen'.",
+        "SQL": "SELECT email FROM users WHERE username = 'gadget_guru';",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    }, 
+    {
+        "QUESTION": "Find the email of the user 'sarah johnson'.",
+        "SQL": "SELECT email FROM users WHERE username = 'casual_shopper';",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    }, 
+    {
+        "QUESTION": "Find the email of the user 'alex williams'.",
+        "SQL": "SELECT email FROM users WHERE username = 'power_user';",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    }, 
+    {
+        "QUESTION": "Find all orders placed by user with ID 3.",
+        "SQL": "SELECT order_id, order_date, total_amount FROM orders WHERE user_id = 3;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+    },
+    {
+        "QUESTION": "Count the number of products in each category.",
+        "SQL": "SELECT category, COUNT(*) AS product_count FROM products GROUP BY category;",
+        "SCHEMA": "products:\n product_id int(11),\n product_name varchar(200),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+    },
+    {
+        "QUESTION": "Find products with low stock (less than 10 items).",
+        "SQL": "SELECT product_name, stock_quantity FROM products WHERE stock_quantity < 10;",
+        "SCHEMA": "products:\n product_id int(11),\n product_name varchar(200),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+    },
+    {
+        "QUESTION": "List all orders with their shipping and payment methods.",
+        "SQL": "SELECT order_id, shipping_method, payment_method FROM orders;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+    },
+    {
+        "QUESTION": "List all products.",
+        "SQL": "SELECT * FROM products;",
+        "SCHEMA": "products:\n product_id int(11),\n product_name varchar(100),\n category_id int(11),\n price decimal(10,2),\n stock_quantity int(11)\n"
+    },
+    {
+        "QUESTION": "List all orders that are currently 'pending'.",
+        "SQL": "SELECT * FROM orders WHERE order_status = 'pending';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "List all orders that are currently 'shipped'.",
+        "SQL": "SELECT * FROM orders WHERE order_status = 'shipped';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+
+    },
+    {
+        "QUESTION": "Find all child categories of 'Electronics'.",
+        "SQL": "SELECT c.category_id, c.category_name FROM categories c JOIN categories p ON c.parent_category_id = p.category_id WHERE p.category_name = 'Electronics';",
+        "SCHEMA": "categories:\n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\n"
+    },
+    {
+        "QUESTION": "Find all active discounts that can still be used.",
+        "SQL": "SELECT discount_code, discount_type, discount_value FROM discounts WHERE end_date > CURRENT_DATE() AND (max_uses IS NULL OR current_uses < max_uses);",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+    },
+    {
+        "QUESTION": "Find the average order value for each user.",
+        "SQL": "SELECT u.username, AVG(o.total_amount) AS average_order_value FROM users u JOIN orders o ON u.user_id = o.user_id GROUP BY u.user_id, u.username;",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\norders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\n"
+    },
+    {
+        "QUESTION": "Get the total revenue by product category.",
+        "SQL": "SELECT p.category, SUM(oi.subtotal) AS total_revenue FROM products p JOIN order_items oi ON p.product_id = oi.product_id GROUP BY p.category ORDER BY total_revenue DESC;",
+        "SCHEMA": "products:\n product_id int(11),\n product_name varchar(200),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\norder_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2),\n subtotal decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "List all orders with their items and corresponding product names.",
+        "SQL": "SELECT o.order_id, o.order_date, p.product_name, oi.quantity, oi.unit_price, oi.subtotal FROM orders o JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id ORDER BY o.order_id;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n order_status enum('pending','processing','shipped','delivered','cancelled'),\n shipping_method varchar(50),\n payment_method varchar(50)\norder_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2),\n subtotal decimal(10,2)\nproducts:\n product_id int(11),\n product_name varchar(200),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+    },
+    {
+       "QUESTION": "Find the top 5 users by total amount spent.",
+       "SQL": "SELECT user_id, username, email, total_spent FROM users ORDER BY total_spent DESC LIMIT 5;",
+       "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n full_name varchar(100),\n registration_date datetime,\n last_login datetime,\n account_status enum('active','suspended','inactive'),\n total_spent decimal(10,2)\n"
+    },
+    {
+       "QUESTION": "Find all products that belong to electronics and all its subcategories.",
+       "SQL": "WITH RECURSIVE category_tree AS (SELECT category_id, category_name FROM categories WHERE category_name = 'Electronics' UNION SELECT c.category_id, c.category_name FROM categories c JOIN category_tree ct ON c.parent_category_id = ct.category_id) SELECT p.product_id, p.product_name FROM products p JOIN category_tree ct ON p.category = ct.category_name;",
+       "SCHEMA": "categories:\n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\nproducts:\n product_id int(11),\n product_name varchar(200),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+    },
+    {
+       "QUESTION": "Find all products that belong to clothing and all its subcategories.",
+       "SQL": "WITH RECURSIVE category_tree AS (SELECT category_id, category_name FROM categories WHERE category_name = 'Clothing' UNION SELECT c.category_id, c.category_name FROM categories c JOIN category_tree ct ON c.parent_category_id = ct.category_id) SELECT p.product_id, p.product_name FROM products p JOIN category_tree ct ON p.category = ct.category_name;",
+       "SCHEMA": "categories:\n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\nproducts:\n product_id int(11),\n product_name varchar(200),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+    },
+    {
+       "QUESTION": "Find discounts that haven't been used yet.",
+       "SQL": "SELECT discount_id, discount_code, discount_type, discount_value FROM discounts WHERE current_uses = 0;",
+       "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+    },
+    {
+       "QUESTION": "Find all child categories of 'Clothing'.",
+       "SQL": "SELECT c.category_id, c.category_name FROM categories c JOIN categories p ON c.parent_category_id = p.category_id WHERE p.category_name = 'Clothing';",
+       "SCHEMA": "categories:\n category_id int(11),\n category_name varchar(50),\n parent_category_id int(11)\n"
+   },
+   {
+       "QUESTION": "List all discounts that require a minimum purchase amount of $50 or more.",
+       "SQL": "SELECT discount_code, discount_type, discount_value, minimum_purchase_amount FROM discounts WHERE minimum_purchase_amount >= 50;",
+       "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+       "QUESTION": "What are the most frequently used discount codes?",
+       "SQL": "SELECT discount_code, current_uses FROM discounts ORDER BY current_uses DESC LIMIT 10;",
+       "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Retrieve expired discounts.",
+        "SQL": "SELECT * FROM discounts WHERE end_date < NOW();",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Find discounts with more than 10 remaining uses.",
+        "SQL": "SELECT * FROM discounts WHERE max_uses - current_uses > 10;",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Get all percentage-based discounts.",
+        "SQL": "SELECT * FROM discounts WHERE discount_type = 'percentage';",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Retrieve all fixed amount discounts.",
+        "SQL": "SELECT * FROM discounts WHERE discount_type = 'fixed_amount';",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Find discounts that haven't been used yet.",
+        "SQL": "SELECT * FROM discounts WHERE current_uses = 0;",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Find the top 5 highest value discounts.",
+        "SQL": "SELECT * FROM discounts ORDER BY discount_value DESC LIMIT 5;",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Find the discount with code 'SUMMER10'.",
+        "SQL": "SELECT * FROM discounts WHERE discount_code = 'SUMMER10';",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Find the discount with code 'FIRST_ORDER'.",
+        "SQL": "SELECT * FROM discounts WHERE discount_code = 'FIRST_ORDER';",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Find the discount with code 'TECH_LOVERS'.",
+        "SQL": "SELECT * FROM discounts WHERE discount_code = 'TECH_LOVERS';",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Check if 'FIRST_ORDER' discount has expired.",
+        "SQL": "SELECT * FROM discounts WHERE discount_code = 'FIRST_ORDER' AND end_date < NOW();",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Get the discount value of 'TECH_LOVERS'.",
+        "SQL": "SELECT discount_value FROM discounts WHERE discount_code = 'TECH_LOVERS';",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(20),\n discount_type enum('percentage','fixed_amount'),\n discount_value decimal(5,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+   },
+   {
+        "QUESTION": "Find all reviews with a rating below 5.",
+        "SQL": "SELECT * FROM reviews WHERE rating < 5;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Get all reviews with a 5-star rating.",
+        "SQL": "SELECT * FROM reviews WHERE rating = 5;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Find reviews containing the word 'great'.",
+        "SQL": "SELECT * FROM reviews WHERE review_text LIKE '%great%';",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Get the most recent 5 reviews.",
+        "SQL": "SELECT * FROM reviews ORDER BY review_date DESC LIMIT 5;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Find the highest-rated product based on average rating.",
+        "SQL": "SELECT product_id, AVG(rating) AS avg_rating FROM reviews GROUP BY product_id ORDER BY avg_rating DESC LIMIT 1;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Find the lowest-rated product based on average rating.",
+        "SQL": "SELECT product_id, AVG(rating) AS avg_rating FROM reviews GROUP BY product_id ORDER BY avg_rating ASC LIMIT 1;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Get the count of reviews per product.",
+        "SQL": "SELECT product_id, COUNT(*) AS review_count FROM reviews GROUP BY product_id;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Find the longest review text.",
+        "SQL": "SELECT * FROM reviews ORDER BY LENGTH(review_text) DESC LIMIT 1;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Get the latest review for each product.",
+        "SQL": "SELECT * FROM reviews WHERE (product_id, created_at) IN (SELECT product_id, MAX(created_at) FROM reviews GROUP BY product_id);",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+   {
+        "QUESTION": "Find users who have given a 5-star review to product ID 5.",
+        "SQL": "SELECT user_id FROM reviews WHERE product_id = 5 AND rating = 5;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+   },
+    {
+        "QUESTION": "Find users who have given a 5-star review to product ID 1.",
+        "SQL": "SELECT user_id FROM reviews WHERE product_id = 1 AND rating = 5;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+    },
+    {
+        "QUESTION": "Find users who have given a 5-star review to product ID 3.",
+        "SQL": "SELECT user_id FROM reviews WHERE product_id = 3 AND rating = 5;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+    },
+    {
+        "QUESTION": "Find users who have given a 5-star review to product ID 7.",
+        "SQL": "SELECT user_id FROM reviews WHERE product_id = 7 AND rating = 5;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+    },
+    {
+        "QUESTION": "Find users who have given more than one review.",
+        "SQL": "SELECT user_id, COUNT(*) AS review_count FROM reviews GROUP BY user_id HAVING review_count > 1;",
+        "SCHEMA": "reviews:\n review_id int(11),\n user_id int(11),\n product_id int(11),\n rating int(1),\n review_text text,\n created_at datetime\n"
+    },
+    {
+        "QUESTION": "Find users whose total spent is less than 1500.",
+        "SQL": "SELECT * FROM users WHERE total_spent < 1500;",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n created_at datetime\n\n orders:\n order_id int(11),\n user_id int(11),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find users whose total spent is less than 1000.",
+        "SQL": "SELECT * FROM users WHERE total_spent < 1000;",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n created_at datetime\n\n orders:\n order_id int(11),\n user_id int(11),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find users whose total spent is more than 2000.",
+        "SQL": "SELECT * FROM users WHERE total_spent > 2000;",
+        "SCHEMA": "users:\n user_id int(11),\n username varchar(50),\n email varchar(100),\n created_at datetime\n\n orders:\n order_id int(11),\n user_id int(11),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Show me all products from the brand 'Apple'",
+        "SQL": "SELECT * FROM products WHERE brand = 'Apple';",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },    
+    {
+        "QUESTION": "Show me all products from the brand 'Samsung'",
+        "SQL": "SELECT * FROM products WHERE brand = 'Samsung';",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },    
+    {
+        "QUESTION": "Show me all products from the brand 'Dell'",
+        "SQL": "SELECT * FROM products WHERE brand = 'Dell';",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },    
+    {
+        "QUESTION": "Show me all products from the brand 'Adidas'",
+        "SQL": "SELECT * FROM products WHERE brand = 'Adidas';",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },    
+    {
+        "QUESTION": "Show me all products from the brand 'Alienware'",
+        "SQL": "SELECT * FROM products WHERE brand = 'Alienware';",
+        "SCHEMA": "products:\n product_id int(11),\n product name varchar(50),\n category varchar(50),\n subcategory varchar(50),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+
+    },    
+    {
+        "QUESTION": "Find the product with the highest total reviews.",
+        "SQL": "SELECT product_id, product_name, total_reviews FROM products ORDER BY total_reviews DESC LIMIT 1;",
+        "SCHEMA": "products:\n product_id int(11),\n product_name varchar(255),\n category varchar(100),\n subcategory varchar(100),\n brand varchar(100),\n price decimal(10,2),\n stock_quantity int(11),\n created_at datetime,\n last_updated datetime,\n avg_rating decimal(3,2),\n total_reviews int(11)\n"
+    },
+    {
+        "QUESTION": "Find the most frequently used shipping method.",
+        "SQL": "SELECT shipping_method, COUNT(*) AS usage_count FROM orders GROUP BY shipping_method ORDER BY usage_count DESC LIMIT 1;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Get the total number of orders per shipping method.",
+        "SQL": "SELECT shipping_method, COUNT(*) AS total_orders FROM orders GROUP BY shipping_method;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find users who have used 'Express Shipping' at least once.",
+        "SQL": "SELECT DISTINCT user_id FROM orders WHERE shipping_method = 'Express Shipping';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the total revenue generated per shipping method.",
+        "SQL": "SELECT shipping_method, SUM(total_amount) AS total_revenue FROM orders GROUP BY shipping_method;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the shipping method used for the most expensive order.",
+        "SQL": "SELECT shipping_method, total_amount FROM orders ORDER BY total_amount DESC LIMIT 1;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the least frequently used shipping method.",
+        "SQL": "SELECT shipping_method, COUNT(*) AS usage_count FROM orders GROUP BY shipping_method ORDER BY usage_count ASC LIMIT 1;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the number of unique users for each shipping method.",
+        "SQL": "SELECT shipping_method, COUNT(DISTINCT user_id) AS unique_users FROM orders GROUP BY shipping_method;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the shipping method with the highest total revenue.",
+        "SQL": "SELECT shipping_method, SUM(total_amount) AS total_revenue FROM orders GROUP BY shipping_method ORDER BY total_revenue DESC LIMIT 1;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },	
+    {
+        "QUESTION": "Find the earliest order date for each shipping method.",
+        "SQL": "SELECT shipping_method, MIN(order_date) AS first_used_date FROM orders GROUP BY shipping_method;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the total revenue from orders using 'Express Shipping'.",
+        "SQL": "SELECT SUM(total_amount) AS total_revenue FROM orders WHERE shipping_method = 'Express Shipping';",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the number of users who have only used one shipping method.",
+        "SQL": "SELECT COUNT(user_id) AS single_method_users FROM (SELECT user_id, COUNT(DISTINCT shipping_method) AS method_count FROM orders GROUP BY user_id HAVING method_count = 1) AS temp;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the shipping method with the highest average order value.",
+        "SQL": "SELECT shipping_method, AVG(total_amount) AS avg_order_value FROM orders GROUP BY shipping_method ORDER BY avg_order_value DESC LIMIT 1;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the percentage of orders using each shipping method.",
+        "SQL": "SELECT shipping_method, (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM orders)) AS percentage FROM orders GROUP BY shipping_method;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n shipping_method varchar(100),\n total_amount decimal(10,2),\n order_date datetime\n"
+    },
+    {
+        "QUESTION": "Find the total number of items sold.",
+        "SQL": "SELECT SUM(quantity) AS total_items_sold FROM order_items;",
+        "SCHEMA": "order_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2)\n"
+    },   
+    {
+        "QUESTION": "Find the most frequently purchased product.",
+        "SQL": "SELECT product_id, SUM(quantity) AS total_sold FROM order_items GROUP BY product_id ORDER BY total_sold DESC LIMIT 1;",
+        "SCHEMA": "order_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the total revenue generated from order items.",
+        "SQL": "SELECT SUM(quantity * unit_price) AS total_revenue FROM order_items;",
+        "SCHEMA": "order_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the order that generated the highest total revenue.",
+        "SQL": "SELECT order_id, SUM(quantity * unit_price) AS order_total FROM order_items GROUP BY order_id ORDER BY order_total DESC LIMIT 1;",
+        "SCHEMA": "order_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the total revenue generated by each product.",
+        "SQL": "SELECT product_id, SUM(quantity * unit_price) AS total_revenue FROM order_items GROUP BY product_id ORDER BY total_revenue DESC;",
+        "SCHEMA": "order_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the total quantity sold per product.",
+        "SQL": "SELECT product_id, SUM(quantity) AS total_quantity_sold FROM order_items GROUP BY product_id;",
+        "SCHEMA": "order_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the order with the most distinct products.",
+        "SQL": "SELECT order_id, COUNT(DISTINCT product_id) AS unique_products FROM order_items GROUP BY order_id ORDER BY unique_products DESC LIMIT 1;",
+        "SCHEMA": "order_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the most expensive order item (by total price).",
+        "SQL": "SELECT order_item_id, order_id, product_id, (quantity * unit_price) AS total_price FROM order_items ORDER BY total_price DESC LIMIT 1;",
+        "SCHEMA": "order_items:\n order_item_id int(11),\n order_id int(11),\n product_id int(11),\n quantity int(11),\n unit_price decimal(10,2)\n"
+    },
+    {
+        "QUESTION": "Find the most recent order.",
+        "SQL": "SELECT * FROM orders ORDER BY order_date DESC LIMIT 1;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n status varchar(50),\n shipping_method varchar(50)\n"
+   },
+   {
+        "QUESTION": "Find the total revenue from all orders.",
+        "SQL": "SELECT SUM(total_amount) AS total_revenue FROM orders;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n status varchar(50),\n shipping_method varchar(50)\n"
+   },
+   {
+        "QUESTION": "Find the average order value.",
+        "SQL": "SELECT AVG(total_amount) AS average_order_value FROM orders;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n status varchar(50),\n shipping_method varchar(50)\n"
+   },
+   {
+        "QUESTION": "Find the number of orders placed per month.",
+        "SQL": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS month, COUNT(order_id) AS order_count FROM orders GROUP BY month ORDER BY month DESC;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n status varchar(50),\n shipping_method varchar(50)\n"
+   },
+   {
+        "QUESTION": "Find the total revenue per month.",
+        "SQL": "SELECT DATE_FORMAT(order_date, '%Y-%m') AS month, SUM(total_amount) AS revenue FROM orders GROUP BY month ORDER BY month DESC;",
+        "SCHEMA": "orders:\n order_id int(11),\n user_id int(11),\n order_date datetime,\n total_amount decimal(10,2),\n status varchar(50),\n shipping_method varchar(50)\n"
+    },
+    {
+        "QUESTION": "Find the discount code with the highest maximum uses.",
+        "SQL": "SELECT discount_code, max_uses FROM discounts ORDER BY max_uses DESC LIMIT 1;",
+        "SCHEMA": "discounts:\n discount_id int(11),\n discount_code varchar(50),\n discount_type varchar(50),\n discount_value decimal(10,2),\n start_date datetime,\n end_date datetime,\n minimum_purchase_amount decimal(10,2),\n max_uses int(11),\n current_uses int(11)\n"
+    }
+        
+          
+]

@@ -1,0 +1,60 @@
+Pre-requisites for LlamaCPP-python
+
+install git 
+cmake-3.31.5
+GCC
+python version for env2 --3.9
+
+
+To download LlamaCPP
+Run Below Command in Admin Terminal:
+pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+
+
+llama.cpp version llama-cpp-python==0.3.7
+
+
+For CPU implementation
+CMAKE_ARGS="-DLLAMA_AVX2=on -DLLAMA_FMA=on" pip install llama-cpp-python --no-cache-dir
+
+
+First run sqlschema.py to create embeddings and store in chromadb
+
+Models:
+Fine-tune model:
+Fine-tune Gemma2-2b model using Unsloth
+colab link: https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Gemma2_(2B)-Alpaca.ipynb
+
+
+
+Other Dependencies
+
+FastAPI-related
+
+fastapi ==0.115.8
+pydantic ==2.10.6
+uvicorn ==0.34.0
+fastapi.middleware.cors == CORS handling
+
+LangChain-related
+langchain ==0.3.18
+langchain-community ==0.3.17
+langchain-core ==0.3.34
+chromadb ==0.6.3
+langchain_core.embeddings  ==0.3.34
+langchain-text-splitters==0.3.6
+sentence-transformers==3.4.1
+
+
+Database-related
+mysql-connector-python == MySQL database connection
+
+
+For frontend:
+To run the UI implementation: run npm start in frontend folder
+
+
+
+
+
+

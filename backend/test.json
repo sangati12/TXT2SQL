@@ -1,0 +1,547 @@
+[
+    {
+      "input": "Summarize this database query result for 'Find the email of the user michael chen':\n\n{\"data\": [{\"email\": \"michael.chen@example.com\"}]}",
+      "output": "Email found for user 'gadget_guru': michael.chen@example.com."
+    },
+    {
+      "input": "Summarize this database query result for 'Which product has lowest stock':\n\n{\"data\": [{\"product name\": \"Gaming Desktop PC\"}]}",
+      "output": "The product with the lowest stock is Gaming Desktop PC."
+    },
+    {
+      "input": "Summarize this database query result for 'What are the subcategories of Electronics?':\n\n{\"data\": [{\"category_name\": \"Computers\"}, {\"category_name\": \"Smartphones\"}]}",
+      "output": "The subcategories of Electronics are Computers and Smartphones."
+    },
+    {
+      "input": "Summarize this database query result for 'Show me all active users':\n\n{\"data\": [{\"user_id\": 1, \"username\": \"tech_lover87\", \"email\": \"john.doe@example.com\", \"full_name\": \"John Doe\", \"registration_date\": \"2022-01-15T10:30:00\", \"last_login\": \"2024-02-20T14:45:00\", \"account_status\": \"active\", \"total_spent\": 1250.75}, {\"user_id\": 2, \"username\": \"fashionista_queen\", \"email\": \"emma.smith@example.com\", \"full_name\": \"Emma Smith\", \"registration_date\": \"2022-03-22T15:45:00\", \"last_login\": \"2024-02-18T09:20:00\", \"account_status\": \"active\", \"total_spent\": 875.5}, {\"user_id\": 3, \"username\": \"gadget_guru\", \"email\": \"michael.chen@example.com\", \"full_name\": \"Michael Chen\", \"registration_date\": \"2021-11-05T11:20:00\", \"last_login\": \"2024-02-22T16:30:00\", \"account_status\": \"active\", \"total_spent\": 2500.25}, {\"user_id\": 5, \"username\": \"power_user\", \"email\": \"alex.williams@example.com\", \"full_name\": \"Alex Williams\", \"registration_date\": \"2022-07-30T17:50:00\", \"last_login\": \"2024-02-21T11:55:00\", \"account_status\": \"active\", \"total_spent\": 1750.6}]}",
+      "output": "The active users are John Doe, Emma Smith, Michael Chen, and Alex Williams."
+    },
+    {
+      "input": "Summarize this database query result for 'Total no. of orders':\n\n{\"data\": [{\"COUNT(*)\": 7}]}",
+      "output": "The total number of orders is 7."
+    },
+    {
+      "input": "Summarize this database query result for 'Find the top 5 highest value discounts':\n\n{\"data\": [{\"discount_id\": 3, \"discount_code\": \"FIRST_ORDER\", \"discount_type\": \"percentage\", \"discount_value\": 20.0, \"start_date\": \"2024-01-01T00:00:00\", \"end_date\": \"2024-12-31T23:59:59\", \"minimum_purchase_amount\": 100.0, \"max_uses\": 1, \"current_uses\": 0}, {\"discount_id\": 1, \"discount_code\": \"NEWYEAR2024\", \"discount_type\": \"percentage\", \"discount_value\": 15.0, \"start_date\": \"2024-01-01T00:00:00\", \"end_date\": \"2024-01-31T23:59:59\", \"minimum_purchase_amount\": 500.0, \"max_uses\": 1000, \"current_uses\": 456}, {\"discount_id\": 2, \"discount_code\": \"SUMMER10\", \"discount_type\": \"fixed_amount\", \"discount_value\": 10.0, \"start_date\": \"2024-06-01T00:00:00\", \"end_date\": \"2024-08-31T23:59:59\", \"minimum_purchase_amount\": 200.0, \"max_uses\": 500, \"current_uses\": 187}, {\"discount_id\": 4, \"discount_code\": \"TECH_LOVERS\", \"discount_type\": \"percentage\", \"discount_value\": 10.0, \"start_date\": \"2024-02-01T00:00:00\", \"end_date\": \"2024-02-29T23:59:59\", \"minimum_purchase_amount\": 1000.0, \"max_uses\": 250, \"current_uses\": 84}]}",
+      "output": "The top 5 highest value discounts are FIRST_ORDER (20.0%), NEWYEAR2024 (15.0%), SUMMER10 ($10.0), and TECH_LOVERS (10.0%)."
+    },
+
+    {
+        "input": "Summarize this database query result for 'Get all reviews with a 5-star rating':\n\n{\"data\": [{\"review_id\": 1, \"product_id\": 1, \"user_id\": 1, \"rating\": 5, \"review_text\": \"Amazing phone with incredible camera quality!\", \"review_date\": \"2024-02-16T11:20:00\", \"helpful_votes\": 24}, {\"review_id\": 3, \"product_id\": 3, \"user_id\": 5, \"rating\": 5, \"review_text\": \"Best laptop I've ever owned. Performance is top-notch!\", \"review_date\": \"2024-02-18T09:30:00\", \"helpful_votes\": 37}, {\"review_id\": 5, \"product_id\": 5, \"user_id\": 4, \"rating\": 5, \"review_text\": \"Comfortable running shoes, perfect fit\", \"review_date\": \"2024-02-20T10:05:00\", \"helpful_votes\": 8}, {\"review_id\": 7, \"product_id\": 7, \"user_id\": 3, \"rating\": 5, \"review_text\": \"Incredible gaming PC, handles everything I throw at it!\", \"review_date\": \"2024-02-22T13:40:00\", \"helpful_votes\": 42}]}",
+        "output": "The 5-star reviews include: 'Amazing phone with incredible camera quality!', 'Best laptop I've ever owned. Performance is top-notch!', 'Comfortable running shoes, perfect fit', and 'Incredible gaming PC, handles everything I throw at it!'."
+    },
+    {
+        "input": "Summarize this database query result for 'Find users whose total spent is less than 1500':\n\n{\"data\": [{\"user_id\": 1, \"username\": \"tech_lover87\", \"email\": \"john.doe@example.com\", \"full_name\": \"John Doe\", \"registration_date\": \"2022-01-15T10:30:00\", \"last_login\": \"2024-02-20T14:45:00\", \"account_status\": \"active\", \"total_spent\": 1250.75}, {\"user_id\": 2, \"username\": \"fashionista_queen\", \"email\": \"emma.smith@example.com\", \"full_name\": \"Emma Smith\", \"registration_date\": \"2022-03-22T15:45:00\", \"last_login\": \"2024-02-18T09:20:00\", \"account_status\": \"active\", \"total_spent\": 875.5}, {\"user_id\": 4, \"username\": \"casual_shopper\", \"email\": \"sarah.johnson@example.com\", \"full_name\": \"Sarah Johnson\", \"registration_date\": \"2023-05-10T08:15:00\", \"last_login\": \"2024-02-19T13:10:00\", \"account_status\": \"inactive\", \"total_spent\": 350.0}]}",
+        "output": "The users who have spent less than 1500 are John Doe, Emma Smith, and Sarah Johnson."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all products from the brand Nike':\n\n{\"data\": [{\"product_id\": 5, \"product_name\": \"Men's Running Shoes\", \"category\": \"Clothing\", \"subcategory\": \"Sports Wear\", \"brand\": \"Nike\", \"price\": 129.99, \"stock_quantity\": 300, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.4, \"total_reviews\": 75}]}",
+        "output": "The product from the brand Nike is 'Men's Running Shoes'."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the product with the highest total reviews':\n\n{\"data\": [{\"product_id\": 1, \"product_name\": \"iPhone 13 Pro\", \"total_reviews\": 250}]}",
+        "output": "The product with the highest total reviews is iPhone 13 Pro with 250 reviews."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total revenue generated per shipping method':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"total_revenue\": 7039.92}, {\"shipping_method\": \"Standard Shipping\", \"total_revenue\": 1189.96}]}",
+        "output": "The total revenue generated per shipping method is 7039.92 for Express Shipping and 1189.96 for Standard Shipping."
+    },
+    {
+        "input": "Summarize this database query result for 'Get the total number of orders per shipping method':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"total_orders\": 4}, {\"shipping_method\": \"Standard Shipping\", \"total_orders\": 3}]}",
+        "output": "The total number of orders per shipping method is 4 for Express Shipping and 3 for Standard Shipping."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all products form the brand Dell':\n\n{\"data\": [{\"product_id\": 4, \"product_name\": \"Dell XPS 15\", \"category\": \"Electronics\", \"subcategory\": \"Laptops\", \"brand\": \"Dell\", \"price\": 1799.99, \"stock_quantity\": 100, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.6, \"total_reviews\": 95}]}",
+        "output": "The product from the brand 'Dell' is Dell XPS 15."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the least frequently used shipping method':\n\n{\"data\": [{\"shipping_method\": \"Standard Shipping\", \"total_orders\": 3}]}",
+        "output": "The least frequently used shipping method is Standard Shipping with 3 orders."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the earliest order date for each shipping method':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"first_used_date\": \"2024-02-15T10:30:00\"}, {\"shipping_method\": \"Standard Shipping\", \"first_used_date\": \"2024-02-16T14:45:00\"}]}",
+        "output": "The earliest order date for each shipping method is 2024-02-15 for Express Shipping and 2024-02-16 for Standard Shipping."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total number of items sold':\n\n{\"data\": [{\"total_items_sold\": 13.0}]}",
+        "output": "The total number of items sold is 13."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the order that generated the highest total revenue':\n\n{\"data\": [{\"order_id\": 3, \"order_total\": 4899.98}]}",
+        "output": "The order that generated the highest total revenue is order ID 3 with a total of 4899.98."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the average order value':\n\n{\"data\": [{\"average_order_value\": 1175.697143}]}",
+        "output": "The average order value is 1175.70."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the discount code with the highest maximum uses':\n\n{\"data\": [{\"discount_code\": \"NEWYEAR2024\", \"max_uses\": 1000}]}",
+        "output": "The discount code with the highest maximum uses is NEWYEAR2024 with 1000 uses."
+    },
+    {
+        "input": "Summarize this database query result for 'Get the most recently added category':\n\n{\"data\": [{\"category_id\": 11, \"category_name\": \"Sports Wear\", \"parent_category_id\": 8}]}",
+        "output": "The most recently added category is Sports Wear with category ID 11."
+    },
+    {
+        "input": "Summarize this database query result for 'Count the number of orders per user':\n\n{\"data\": [{\"user_id\": 1, \"total_orders\": 2}, {\"user_id\": 2, \"total_orders\": 2}, {\"user_id\": 3, \"total_orders\": 1}, {\"user_id\": 4, \"total_orders\": 1}, {\"user_id\": 5, \"total_orders\": 1}]}",
+        "output": "User 1 and User 2 each have 2 total orders, while User 3, User 4, and User 5 each have 1 total order."
+    },
+
+    {
+        "input": "Summarize this database query result for 'List products in descending order of price':\n\n{\"data\": [{\"product_id\": 7, \"product_name\": \"Gaming Desktop PC\", \"price\": 2499.99}, {\"product_id\": 3, \"product_name\": \"MacBook Pro 16-inch\", \"price\": 2399.99}, {\"product_id\": 4, \"product_name\": \"Dell XPS 15\", \"price\": 1799.99}, {\"product_id\": 1, \"product_name\": \"iPhone 13 Pro\", \"price\": 999.99}, {\"product_id\": 2, \"product_name\": \"Samsung Galaxy S21\", \"price\": 799.99}, {\"product_id\": 5, \"product_name\": \"Men's Running Shoes\", \"price\": 129.99}, {\"product_id\": 6, \"product_name\": \"Women's Athletic Leggings\", \"price\": 79.99}]}",
+        "output": "The products listed in descending order of price are: Gaming Desktop PC at $2499.99, MacBook Pro 16-inch at $2399.99, Dell XPS 15 at $1799.99, iPhone 13 Pro at $999.99, Samsung Galaxy S21 at $799.99, Men's Running Shoes at $129.99, and Women's Athletic Leggings at $79.99."
+    },
+    {
+        "input": "Summarize this database query result for 'Which user spent the lowest amount':\n\n{\"data\": [{\"full_name\": \"Sarah Johnson\", \"total_spent\": 350.0}]}",
+        "output": "The user who spent the lowest amount is Sarah Johnson, with a total spent of $350.00."
+    },
+    {
+        "input": "Summarize this database query result for 'User who is inactive':\n\n{\"data\": [{\"full_name\": \"Sarah Johnson\", \"total_spent\": 350.0, \"last_login\": \"2024-02-19T13:10:00\"}]}",
+        "output": "The inactive user is Sarah Johnson, with a total spent of $350.00, and her last login was on 2024-02-19 at 13:10:00."
+    },
+    {
+        "input": "Summarize this database query result for 'What is the highest price of an order':\n\n{\"data\": [{\"MAX(subtotal)\": 2499.99}]}",
+        "output": "The highest price of an order is $2499.99."
+    },
+    {
+        "input": "Summarize this database query result for 'Which product has highest price':\n\n{\"data\": [{\"product_name\": \"Gaming Desktop PC\", \"brand\": \"Alienware\", \"price\": 2499.99}]}",
+        "output": "The product with the highest price is the Gaming Desktop PC from Alienware, priced at $2499.99."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all categories.':\n\n{\"data\": [{\"category_name\": \"Electronics\", \"parent_category_id\": null}, {\"category_name\": \"Computers\", \"parent_category_id\": 1}, {\"category_name\": \"Smartphones\", \"parent_category_id\": 1}, {\"category_name\": \"Laptops\", \"parent_category_id\": 2}, {\"category_name\": \"Desktops\", \"parent_category_id\": 2}, {\"category_name\": \"Android Phones\", \"parent_category_id\": 3}, {\"category_name\": \"iOS Phones\", \"parent_category_id\": 3}, {\"category_name\": \"Clothing\", \"parent_category_id\": null}, {\"category_name\": \"Men's Clothing\", \"parent_category_id\": 8}, {\"category_name\": \"Women's Clothing\", \"parent_category_id\": 8}, {\"category_name\": \"Sports Wear\", \"parent_category_id\": 8}]}",
+        "output": "The categories available are as follows: 'Electronics' (which includes subcategories 'Computers' and 'Smartphones'), 'Computers' (which further includes 'Laptops' and 'Desktops'), 'Smartphones' (which includes 'Android Phones' and 'iOS Phones'), and 'Clothing' (which includes 'Men's Clothing,' 'Women's Clothing,' and 'Sports Wear')."
+    },
+    {
+        "input": "Summarize this database query result for 'What are the subcategories of Electronics?':\n\n{\"data\": [{\"category_name\": \"Computers\"}, {\"category_name\": \"Smartphones\"}]}",
+        "output": "The subcategories of 'Electronics' are 'Computers' and 'Smartphones'."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the category named Clothing.':\n\n{\"data\": [{\"category_id\": 8, \"category_name\": \"Clothing\", \"parent_category_id\": null}]}",
+        "output": "The category named 'Clothing' has the category ID of 8 and does not have a parent category."
+    },
+    {
+        "input": "Summarize this database query result for 'List all parent categories.':\n\n{\"data\": [{\"category_id\": 1, \"category_name\": \"Electronics\", \"parent_category_id\": null}, {\"category_name\": \"Clothing\", \"parent_category_id\": null}]}",
+        "output": "The parent categories are 'Electronics' with category ID 1 and 'Clothing'."
+    },
+        {
+        "input": "Summarize this database query result for 'Show me all available discounts.':\n\n{\"data\": [{\"discount_id\": 1, \"discount_code\": \"NEWYEAR2024\", \"discount_type\": \"percentage\", \"discount_value\": 15.0, \"start_date\": \"2024-01-01T00:00:00\", \"end_date\": \"2024-01-31T23:59:59\", \"minimum_purchase_amount\": 500.0, \"max_uses\": 1000, \"current_uses\": 456}, {\"discount_id\": 2, \"discount_code\": \"SUMMER10\", \"discount_type\": \"fixed_amount\", \"discount_value\": 10.0, \"start_date\": \"2024-06-01T00:00:00\", \"end_date\": \"2024-08-31T23:59:59\", \"minimum_purchase_amount\": 200.0, \"max_uses\": 500, \"current_uses\": 187}, {\"discount_id\": 3, \"discount_code\": \"FIRST_ORDER\", \"discount_type\": \"percentage\", \"discount_value\": 20.0, \"start_date\": \"2024-01-01T00:00:00\", \"end_date\": \"2024-12-31T23:59:59\", \"minimum_purchase_amount\": 100.0, \"max_uses\": 1, \"current_uses\": 0}, {\"discount_id\": 4, \"discount_code\": \"TECH_LOVERS\", \"discount_type\": \"percentage\", \"discount_value\": 10.0, \"start_date\": \"2024-02-01T00:00:00\", \"end_date\": \"2024-02-29T23:59:59\", \"minimum_purchase_amount\": 1000.0, \"max_uses\": 250, \"current_uses\": 84}]}",
+        "output": "The available discounts are as follows: 'NEWYEAR2024', a 15% discount with a minimum purchase of 500, valid until January 31, 2024; 'SUMMER10', a fixed amount discount of 10 with a minimum purchase of 200, valid until August 31, 2024; 'FIRST_ORDER', a 20% discount for first orders with a minimum purchase of 100, valid until December 31, 2024; and 'TECH_LOVERS', a 10% discount with a minimum purchase of 1000, valid until February 29, 2024."
+    },
+    {
+        "input": "Summarize this database query result for 'List all orders that used discount along with discount code.':\n\n{\"data\": [{\"order_id\": 3, \"user_id\": 3, \"total_amount\": 2529.98, \"discount_code\": \"FIRST_ORDER\"}, {\"order_id\": 1, \"user_id\": 1, \"total_amount\": 1099.98, \"discount_code\": \"NEWYEAR2024\"}, {\"order_id\": 2, \"user_id\": 2, \"total_amount\": 259.98, \"discount_code\": \"SUMMER10\"}, {\"order_id\": 4, \"user_id\": 4, \"total_amount\": 129.99, \"discount_code\": \"TECH_LOVERS\"}]}",
+        "output": "The following orders used discounts: Order 3 by user 3 with a total amount of 2529.98 and discount code 'FIRST_ORDER'; Order 1 by user 1 with a total amount of 1099.98 and discount code 'NEWYEAR2024'; Order 2 by user 2 with a total amount of 259.98 and discount code 'SUMMER10'; and Order 4 by user 4 with a total amount of 129.99 and discount code 'TECH_LOVERS'."
+    },
+    {
+        "input": "Summarize this database query result for 'What is the discount for code 'SUMMER2024'?':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "No discount information was found for the code 'SUMMER2024'."
+    },
+    {
+        "input": "Summarize this database query result for 'List all percentage-based discounts.':\n\n{\"data\": [{\"discount_id\": 1, \"discount_code\": \"NEWYEAR2024\", \"discount_type\": \"percentage\", \"discount_value\": 15.0, \"start_date\": \"2024-01-01T00:00:00\", \"end_date\": \"2024-01-31T23:59:59\", \"minimum_purchase_amount\": 500.0, \"max_uses\": 1000, \"current_uses\": 456}, {\"discount_id\": 3, \"discount_code\": \"FIRST_ORDER\", \"discount_type\": \"percentage\", \"discount_value\": 20.0, \"start_date\": \"2024-01-01T00:00:00\", \"end_date\": \"2024-12-31T23:59:59\", \"minimum_purchase_amount\": 100.0, \"max_uses\": 1, \"current_uses\": 0}, {\"discount_id\": 4, \"discount_code\": \"TECH_LOVERS\", \"discount_type\": \"percentage\", \"discount_value\": 10.0, \"start_date\": \"2024-02-01T00:00:00\", \"end_date\": \"2024-02-29T23:59:59\", \"minimum_purchase_amount\": 1000.0, \"max_uses\": 250, \"current_uses\": 84}]}",
+        "output": "The percentage-based discounts available are 'NEWYEAR2024' with a 15% discount, 'FIRST_ORDER' with a 20% discount, and 'TECH_LOVERS' with a 10% discount."
+    },
+    {
+        "input": "Summarize this database query result for 'Find discounts that expire after March 1, 2025.':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "There are no discounts that expire after March 1, 2025."
+    },
+    {
+        "input": "Summarize this database query result for 'What is the highest discount available?':\n\n{\"data\": [{\"MAX(discount_value)\": 20.0}]}",
+        "output": "The highest discount available is 20%."
+    },
+    {
+        "input": "Summarize this database query result for 'Show all orders placed by user 'john_doe'.':\n\n{\"data\": [{\"order_id\": 1, \"user_id\": 1, \"order_date\": \"2024-02-15T10:30:00\", \"total_amount\": 1099.98, \"order_status\": \"delivered\", \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Credit Card\"}, {\"order_id\": 6, \"user_id\": 1, \"order_date\": \"2024-02-20T13:10:00\", \"total_amount\": 799.99, \"order_status\": \"processing\", \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"Apple Pay\"}]}",
+        "output": "The user 'tech_lover87' has placed two orders: one on February 15, 2024, for $1099.98 with Express Shipping, paid via Credit Card, and another on February 20, 2024, for $799.99 with Standard Shipping, paid via Apple Pay."
+    },
+    {
+        "input": "Summarize this database query result for 'Find all orders with a total amount greater than $100.':\n\n{\"data\": [{\"order_id\": 1, \"user_id\": 1, \"order_date\": \"2024-02-15T10:30:00\", \"total_amount\": 1099.98, \"order_status\": \"delivered\", \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Credit Card\"}, {\"order_id\": 2, \"user_id\": 2, \"order_date\": \"2024-02-16T14:45:00\", \"total_amount\": 259.98, \"order_status\": \"shipped\", \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"PayPal\"}, {\"order_id\": 3, \"user_id\": 3, \"order_date\": \"2024-02-17T09:20:00\", \"total_amount\": 2529.98, \"order_status\": \"processing\", \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Bank Transfer\"}, {\"order_id\": 4, \"user_id\": 4, \"order_date\": \"2024-02-18T16:30:00\", \"total_amount\": 129.99, \"order_status\": \"pending\", \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"Debit Card\"}, {\"order_id\": 5, \"user_id\": 5, \"order_date\": \"2024-02-19T11:55:00\", \"total_amount\": 3199.98, \"order_status\": \"delivered\", \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Credit Card\"}, {\"order_id\": 6, \"user_id\": 1, \"order_date\": \"2024-02-20T13:10:00\", \"total_amount\": 799.99, \"order_status\": \"processing\", \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"Apple Pay\"}, {\"order_id\": 7, \"user_id\": 2, \"order_date\": \"2024-02-21T15:40:00\", \"total_amount\": 209.98, \"order_status\": \"shipped\", \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Google Pay\"}]}",
+        "output": "The following orders have a total amount greater than $100: Order 1 for $1099.98, Order 2 for $259.98, Order 3 for $2529.98, Order 4 for $129.99, Order 5 for $3199.98, Order 6 for $799.99, and Order 7 for $209.98."
+    },
+    {
+        "input": "Summarize this database query result for 'List all orders that are currently 'processing'.':\n\n{\"data\": [{\"order_id\": 3, \"user_id\": 3, \"order_date\": \"2024-02-17T09:20:00\", \"total_amount\": 2529.98, \"order_status\": \"processing\", \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Bank Transfer\"}, {\"order_id\": 6, \"user_id\": 1, \"order_date\": \"2024-02-20T13:10:00\", \"total_amount\": 799.99, \"order_status\": \"processing\", \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"Apple Pay\"}]}",
+        "output": "The following orders are currently processing: Order 3 for $2529.98 and Order 6 for $799.99."
+    },
+    {
+        "input": "Summarize this database query result for 'How many orders were placed in January 2024?':\n\n{\"data\": [{\"COUNT(*)\": 0}]}",
+        "output": "No orders were placed in January 2024."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all cancelled orders.':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "No cancelled orders were found."
+    },
+    {
+        "input": "Summarize this database query result for 'What products are included in order ID 105?':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "No products were found for order ID 105."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total revenue from product 'iPhone 15'.':\n\n{\"data\": [{\"SUM(subtotal)\": null}]}",
+        "output": "No revenue was found for the product 'iPhone 15'."
+    },
+    {
+        "input": "Summarize this database query result for 'Show all order items with quantity greater than 2.':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "No order items with a quantity greater than 2 were found."
+    },
+    {
+        "input": "Summarize this database query result for 'List all products in the 'Electronics' category.':\n\n{\"data\": [{\"product_id\": 1, \"product_name\": \"iPhone 13 Pro\", \"category\": \"Electronics\", \"subcategory\": \"iOS Phones\", \"brand\": \"Apple\", \"price\": 999.99, \"stock_quantity\": 150, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.7, \"total_reviews\": 250}, {\"product_id\": 2, \"product_name\": \"Samsung Galaxy S21\", \"category\": \"Electronics\", \"subcategory\": \"Android Phones\", \"brand\": \"Samsung\", \"price\": 799.99, \"stock_quantity\": 200, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.5, \"total_reviews\": 180}, {\"product_id\": 3, \"product_name\": \"MacBook Pro 16-inch\", \"category\": \"Electronics\", \"subcategory\": \"Laptops\", \"brand\": \"Apple\", \"price\": 2399.99, \"stock_quantity\": 75, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.8, \"total_reviews\": 120}, {\"product_id\": 4, \"product_name\": \"Dell XPS 15\", \"category\": \"Electronics\", \"subcategory\": \"Laptops\", \"brand\": \"Dell\", \"price\": 1799.99, \"stock_quantity\": 100, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.6, \"total_reviews\": 95}, {\"product_id\": 7, \"product_name\": \"Gaming Desktop PC\", \"category\": \"Electronics\", \"subcategory\": \"Desktops\", \"brand\": \"Alienware\", \"price\": 2499.99, \"stock_quantity\": 50, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.9, \"total_reviews\": 40}]}",
+        "output": "The products in the 'Electronics' category are: iPhone 13 Pro, Samsung Galaxy S21, MacBook Pro 16-inch, Dell XPS 15, and Gaming Desktop PC."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the top-rated products with a rating above 4.5.':\n\n{\"data\": [{\"product_id\": 1, \"product_name\": \"iPhone 13 Pro\", \"avg_rating\": 4.7}, {\"product_id\": 3, \"product_name\": \"MacBook Pro 16-inch\", \"avg_rating\": 4.8}, {\"product_id\": 4, \"product_name\": \"Dell XPS 15\", \"avg_rating\": 4.6}, {\"product_id\": 6, \"product_name\": \"Women's Athletic Leggings\", \"avg_rating\": 4.6}, {\"product_id\": 7, \"product_name\": \"Gaming Desktop PC\", \"avg_rating\": 4.9}]}",
+        "output": "The top-rated products with a rating above 4.5 are: iPhone 13 Pro (4.7), MacBook Pro 16-inch (4.8), Dell XPS 15 (4.6), Women's Athletic Leggings (4.6), and Gaming Desktop PC (4.9)."
+    },
+    {
+        "input": "Summarize this database query result for 'Show all products that are out of stock.':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "There are no products that are currently out of stock."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the cheapest product in the 'Clothing' category.':\n\n{\"data\": [{\"product_name\": \"Women's Athletic Leggings\", \"brand\": \"Adidas\", \"price\": 79.99}]}",
+        "output": "The cheapest product in the 'Clothing' category is the 'Women's Athletic Leggings' by Adidas, priced at $79.99."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all products from the brand 'Nike'.':\n\n{\"data\": [{\"product_name\": \"Men's Running Shoes\", \"brand\": \"Nike\", \"price\": 129.99}]}",
+        "output": "The product from the brand 'Nike' is the Men's Running Shoes,' priced at $129.99."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the user with the highest total spent.':\n\n{\"data\": [{\"full_name\": \"Michael Chen\", \"username\": \"gadget_guru\", \"total_spent\": 2500.25}]}",
+        "output": "The user with the highest total spent is Michael Chen (username: gadget_guru), who has spent a total of $2500.25."
+    },
+    {
+        "input": "Summarize this database query result for 'How many users registered in 2023?':\n\n{\"data\": [{\"COUNT(*)\": 1}]}",
+        "output": "One user registered in 2023."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all users who haven't logged in for the last 6 months.':\n\n{\"data\": [{\"full_name\": \"John Doe\"}, {\"full_name\": \"Emma Smith\"}, {\"full_name\": \"Michael Chen\"}, {\"full_name\": \"Sarah Johnson\"}]}",
+        "output": "The following users haven't logged in for the last 6 months: John Doe, Emma Smith, Michael Chen, and Sarah Johnson."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the email of the user 'jane_doe'.':\n\n{\"data\": [{\"email\": \"john.doe@example.com\"}]}",
+        "output": "The email address of the user 'tech_lover87' is john.doe@example.com."
+    },
+    {
+        "input": "Summarize this database query result for 'Total no. of orders.':\n\n{\"data\": [{\"COUNT(*)\": 7}]}",
+        "output": "The total number of orders is 7."
+    },
+    {
+        "input": "Summarize this database query result for 'Total no. of categories.':\n\n{\"data\": [{\"COUNT(*)\": 11}]}",
+        "output": "The total number of categories is 11."
+    },
+    {
+        "input": "Summarize this database query result for 'Products which have highest rating.':\n\n{\"data\": [{\"product_id\": 7, \"product_name\": \"Gaming Desktop PC\", \"category\": \"Electronics\", \"subcategory\": \"Desktops\", \"brand\": \"Alienware\", \"price\": 2499.99, \"stock_quantity\": 50, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.9, \"total_reviews\": 40}]}",
+        "output": "The product with the highest rating is the Gaming Desktop PC by Alienware, with an average rating of 4.9."
+    },
+    {
+        "input": "Summarize this database query result for 'What are the unique payment methods in orders table.':\n\n{\"data\": [{\"payment_method\": \"Credit Card\"}, {\"payment_method\": \"PayPal\"}, {\"payment_method\": \"Bank Transfer\"}, {\"payment_method\": \"Debit Card\"}, {\"payment_method\": \"Apple Pay\"}, {\"payment_method\": \"Google Pay\"}]}",
+        "output": "The unique payment methods in the orders table are Credit Card, PayPal, Bank Transfer, Debit Card, Apple Pay, and Google Pay."
+    },
+    {
+        "input": "Summarize this database query result for 'How many orders are delivered.':\n\n{\"data\": [{\"COUNT(*)\": 2}]}",
+        "output": "There are 2 orders delivered."
+    },
+    {
+        "input": "Summarize this database query result for 'Which user has spent highest amount.':\n\n{\"data\": [{\"user_id\": 3, \"username\": \"gadget_guru\", \"email\": \"michael.chen@example.com\", \"full_name\": \"Michael Chen\", \"registration_date\": \"2021-11-05T11:20:00\", \"last_login\": \"2024-02-22T16:30:00\", \"account_status\": \"active\", \"total_spent\": 2500.25}]}",
+        "output": "The user who has spent the highest amount is Michael Chen (username: gadget_guru), with a total of $2500.25."
+    },
+    {
+        "input": "Summarize this database query result for 'Which user is second highest in total spent.':\n\n{\"data\": [{\"user_id\": 5, \"username\": \"power_user\", \"email\": \"alex.williams@example.com\", \"full_name\": \"Alex Williams\", \"registration_date\": \"2022-07-30T17:50:00\", \"last_login\": \"2024-02-21T11:55:00\", \"account_status\": \"active\", \"total_spent\": 1750.6}]}",
+        "output": "The user who is second highest in total spent is Alex Williams (username: power_user), with a total of $1750.60."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the most used discount code.':\n\n{\"data\": [{\"discount_code\": \"NEWYEAR2024\", \"current_uses\": 456}]}",
+        "output": "The most used discount code is NEWYEAR2024 with 456 current uses."
+    },
+    {
+        "input": "Summarize this database query result for 'Calculate the average price of all products.':\n\n{\"data\": [{\"average_price\": 1244.275714}]}",
+        "output": "The average price of all products is $1244.28."
+    },
+    {
+        "input": "Summarize this database query result for 'How much is the total revenue from completed orders?':\n\n{\"data\": [{\"total_revenue\": 4299.96}]}",
+        "output": "The total revenue from completed orders is $4299.96."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the most sold product.':\n\n{\"data\": [{\"product_id\": 6, \"total_sold\": 3.0}]}",
+        "output": "The most sold product has a total of 3 units sold."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the email of the user 'emma smith'.':\n\n{\"data\": [{\"email\": \"emma.smith@example.com\"}]}",
+        "output": "The email address of the user 'emma smith' (username: fashionista_queen) is emma.smith@example.com."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the email of the user 'sarah johnson'.':\n\n{\"data\": [{\"email\": \"sarah.johnson@example.com\"}]}",
+        "output": "The email address of the user 'Sarah Johnson' (username: casual_shopper) is sarah.johnson@example.com."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the email of the user 'alex williams'.':\n\n{\"data\": [{\"email\": \"alex.williams@example.com\"}]}",
+        "output": "The email address of the user 'Alex Williams' (username: power_user) is alex.williams@example.com."
+    },
+    
+    {
+        "input": "Summarize this database query result for 'Find all orders placed by user with ID 3.':\n\n{\"data\": [{\"order_id\": 3, \"order_date\": \"2024-02-17T09:20:00\", \"total_amount\": 2529.98}]}",
+        "output": "The user with ID 3 placed an order on February 17, 2024, with a total amount of $2529.98."
+    },
+    {
+        "input": "Summarize this database query result for 'Count the number of products in each category.':\n\n{\"data\": [{\"category\": \"Clothing\", \"product_count\": 2}, {\"category\": \"Electronics\", \"product_count\": 5}]}",
+        "output": "There are 2 products in the Clothing category and 5 products in the Electronics category."
+    },
+    {
+        "input": "Summarize this database query result for 'Find products with low stock (less than 10 items).':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "No products with low stock (less than 10 items) were found."
+    },
+    {
+        "input": "Summarize this database query result for 'List all orders with their shipping and payment methods.':\n\n{\"data\": [{\"order_id\": 1, \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Credit Card\"}, {\"order_id\": 2, \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"PayPal\"}, {\"order_id\": 3, \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Bank Transfer\"}, {\"order_id\": 4, \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"Debit Card\"}, {\"order_id\": 5, \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Credit Card\"}, {\"order_id\": 6, \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"Apple Pay\"}, {\"order_id\": 7, \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Google Pay\"}]}",
+        "output": "The orders include various shipping and payment methods: Order ID 1 has Express Shipping and Credit Card, Order ID 2 has Standard Shipping and PayPal, Order ID 3 has Express Shipping and Bank Transfer, Order ID 4 has Standard Shipping and Debit Card, Order ID 5 has Express Shipping and Credit Card, Order ID 6 has Standard Shipping and Apple Pay, and Order ID 7 has Express Shipping and Google Pay."
+    },
+    {
+        "input": "Summarize this database query result for 'List all products.':\n\n{\"data\": [{\"product_id\": 1, \"product_name\": \"iPhone 13 Pro\", \"category\": \"Electronics\", \"subcategory\": \"iOS Phones\", \"brand\": \"Apple\", \"price\": 999.99, \"stock_quantity\": 150, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.7, \"total_reviews\": 250}, {\"product_id\": 2, \"product_name\": \"Samsung Galaxy S21\", \"category\": \"Electronics\", \"subcategory\": \"Android Phones\", \"brand\": \"Samsung\", \"price\": 799.99, \"stock_quantity\": 200, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.5, \"total_reviews\": 180}, {\"product_id\": 3, \"product_name\": \"MacBook Pro 16-inch\", \"category\": \"Electronics\", \"subcategory\": \"Laptops\", \"brand\": \"Apple\", \"price\": 2399.99, \"stock_quantity\": 75, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.8, \"total_reviews\": 120}, {\"product_id\": 4, \"product_name\": \"Dell XPS 15\", \"category\": \"Electronics\", \"subcategory\": \"Laptops\", \"brand\": \"Dell\", \"price\": 1799.99, \"stock_quantity\": 100, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.6, \"total_reviews\": 95}, {\"product_id\": 5, \"product_name\": \"Men's Running Shoes\", \"category\": \"Clothing\", \"subcategory\": \"Sports Wear\", \"brand\": \"Nike\", \"price\": 129.99, \"stock_quantity\": 300, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.4, \"total_reviews\": 75}, {\"product_id\": 6, \"product_name\": \"Women's Athletic Leggings\", \"category\": \"Clothing\", \"subcategory\": \"Sports Wear\", \"brand\": \"Adidas\", \"price\": 79.99, \"stock_quantity\": 250, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.6, \"total_reviews\": 110}, {\"product_id\": 7, \"product_name\": \"Gaming Desktop PC\", \"category\": \"Electronics\", \"subcategory\": \"Desktops\", \"brand\": \"Alienware\", \"price\": 2499.99, \"stock_quantity\": 50, \"created_at\": \"2024-11-21T15:25:51\", \"last_updated\": \"2024-11-21T15:25:51\", \"avg_rating\": 4.9, \"total_reviews\": 40}]}",
+        "output": "The products available are: iPhone 13 Pro (Apple) priced at $999.99, Samsung Galaxy S21 (Samsung) priced at $799.99, MacBook Pro 16-inch (Apple) priced at $2399.99, Dell XPS 15 (Dell) priced at $1799.99, Men's Running Shoes (Nike) priced at $129.99, Women's Athletic Leggings (Adidas) priced at $79.99, and Gaming Desktop PC (Alienware) priced at $2499.99."
+    },
+    {
+        "input": "Summarize this database query result for 'List all orders that are currently 'pending'.':\n\n{\"data\": [{\"order_id\": 4, \"user_id\": 4, \"order_date\": \"2024-02-18T16:30:00\", \"total_amount\": 129.99, \"order_status\": \"pending\", \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"Debit Card\"}]}",
+        "output": "There is one pending order with order ID 4, placed on 2024-02-18, totaling $129.99, with Standard Shipping and payment made via Debit Card."
+    },
+    {
+        "input": "Summarize this database query result for 'List all orders that are currently 'shipped'.':\n\n{\"data\": [{\"order_id\": 2, \"user_id\": 2, \"order_date\": \"2024-02-16T14:45:00\", \"total_amount\": 259.98, \"order_status\": \"shipped\", \"shipping_method\": \"Standard Shipping\", \"payment_method\": \"PayPal\"}, {\"order_id\": 7, \"user_id\": 2, \"order_date\": \"2024-02-21T15:40:00\", \"total_amount\": 209.98, \"order_status\": \"shipped\", \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Google Pay\"}]}",
+        "output": "There are two shipped orders: Order ID 2, placed on 2024-02-16, totaling $259.98, with Standard Shipping and paid via PayPal; and Order ID 7, placed on 2024-02-21, totaling $209.98, with Express Shipping and paid via Google Pay."
+    },
+    {
+        "input": "Summarize this database query result for 'Find all child categories of 'Electronics'.':\n\n{\"data\": [{\"category_id\": 2, \"category_name\": \"Computers\"}, {\"category_id\": 3, \"category_name\": \"Smartphones\"}]}",
+        "output": "The child categories of 'Electronics' are 'Computers' and 'Smartphones'."
+    },
+    {
+        "input": "Summarize this database query result for 'Find all active discounts that can still be used.':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "There are no active discounts that can still be used at the moment."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the average order value for each user.':\n\n{\"data\": [{\"username\": \"tech_lover87\", \"average_order_value\": 949.985}, {\"username\": \"fashionista_queen\", \"average_order_value\": 234.98}, {\"username\": \"gadget_guru\", \"average_order_value\": 2529.98}, {\"username\": \"casual_shopper\", \"average_order_value\": 129.99}, {\"username\": \"power_user\", \"average_order_value\": 3199.98}]}",
+        "output": "The average order value for each user is as follows: 'tech_lover87' has an average order value of '$949.99', 'fashionista_queen' has '$234.98', 'gadget_guru' has '$2529.98', 'casual_shopper' has '$129.99', and 'power_user' has '$3199.98'."
+    },
+    {
+        "input": "Summarize this database query result for 'Get the total revenue by product category.':\n\n{\"data\": [{\"category\": \"Electronics\", \"total_revenue\": 13499.92}, {\"category\": \"Clothing\", \"total_revenue\": 499.95}]}",
+        "output": "The total revenue by product category is as follows: 'Electronics' has generated '$13,499.92' in revenue, and 'Clothing' has generated '$499.95'."
+    },
+    {
+        "input": "Summarize this database query result for 'List all orders with their items and corresponding product names.':\n\n{\"data\": [{\"order_id\": 1, \"order_date\": \"2024-02-15T10:30:00\", \"product_name\": \"iPhone 13 Pro\", \"quantity\": 1, \"unit_price\": 999.99, \"subtotal\": 999.99}, {\"order_id\": 1, \"order_date\": \"2024-02-15T10:30:00\", \"product_name\": \"Men's Running Shoes\", \"quantity\": 1, \"unit_price\": 129.99, \"subtotal\": 129.99}, {\"order_id\": 2, \"order_date\": \"2024-02-16T14:45:00\", \"product_name\": \"Women's Athletic Leggings\", \"quantity\": 2, \"unit_price\": 79.99, \"subtotal\": 159.98}, {\"order_id\": 2, \"order_date\": \"2024-02-16T14:45:00\", \"product_name\": \"Dell XPS 15\", \"quantity\": 1, \"unit_price\": 1799.99, \"subtotal\": 1799.99}, {\"order_id\": 3, \"order_date\": \"2024-02-17T09:20:00\", \"product_name\": \"MacBook Pro 16-inch\", \"quantity\": 1, \"unit_price\": 2399.99, \"subtotal\": 2399.99}, {\"order_id\": 3, \"order_date\": \"2024-02-17T09:20:00\", \"product_name\": \"Gaming Desktop PC\", \"quantity\": 1, \"unit_price\": 2499.99, \"subtotal\": 2499.99}, {\"order_id\": 4, \"order_date\": \"2024-02-18T16:30:00\", \"product_name\": \"Men's Running Shoes\", \"quantity\": 1, \"unit_price\": 129.99, \"subtotal\": 129.99}, {\"order_id\": 5, \"order_date\": \"2024-02-19T11:55:00\", \"product_name\": \"Samsung Galaxy S21\", \"quantity\": 1, \"unit_price\": 799.99, \"subtotal\": 799.99}, {\"order_id\": 5, \"order_date\": \"2024-02-19T11:55:00\", \"product_name\": \"MacBook Pro 16-inch\", \"quantity\": 1, \"unit_price\": 2399.99, \"subtotal\": 2399.99}, {\"order_id\": 6, \"order_date\": \"2024-02-20T13:10:00\", \"product_name\": \"Samsung Galaxy S21\", \"quantity\": 1, \"unit_price\": 799.99, \"subtotal\": 799.99}, {\"order_id\": 7, \"order_date\": \"2024-02-21T15:40:00\", \"product_name\": \"Dell XPS 15\", \"quantity\": 1, \"unit_price\": 1799.99, \"subtotal\": 1799.99}, {\"order_id\": 7, \"order_date\": \"2024-02-21T15:40:00\", \"product_name\": \"Women's Athletic Leggings\", \"quantity\": 1, \"unit_price\": 79.99, \"subtotal\": 79.99}]}",
+        "output": "The list of orders with their items and corresponding product names is as follows: Order 1 on '2024-02-15' includes 'iPhone 13 Pro' and 'Men's Running Shoes'. Order 2 on '2024-02-16' includes 'Women's Athletic Leggings' and 'Dell XPS 15'. Order 3 on '2024-02-17' includes 'MacBook Pro 16-inch' and 'Gaming Desktop PC'. Order 4 on '2024-02-18' includes 'Men's Running Shoes'. Order 5 on '2024-02-19' includes 'Samsung Galaxy S21' and 'MacBook Pro 16-inch'. Order 6 on '2024-02-20' includes 'Samsung Galaxy S21'. Order 7 on '2024-02-21' includes 'Dell XPS 15' and 'Women's Athletic Leggings'."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the top 5 users by total amount spent.':\n\n{\"data\": [{\"user_id\": 3, \"username\": \"gadget_guru\", \"email\": \"michael.chen@example.com\", \"total_spent\": 2500.25}, {\"user_id\": 5, \"username\": \"power_user\", \"email\": \"alex.williams@example.com\", \"total_spent\": 1750.6}, {\"user_id\": 1, \"username\": \"tech_lover87\", \"email\": \"john.doe@example.com\", \"total_spent\": 1250.75}, {\"user_id\": 2, \"username\": \"fashionista_queen\", \"email\": \"emma.smith@example.com\", \"total_spent\": 875.5}, {\"user_id\": 4, \"username\": \"casual_shopper\", \"email\": \"sarah.johnson@example.com\", \"total_spent\": 350.0}]}",
+        "output": "The top 5 users by total amount spent are: 'gadget_guru' with $2500.25, 'power_user' with $1750.60, 'tech_lover87' with $1250.75, 'fashionista_queen' with $875.50, and 'casual_shopper' with $350.00."
+    },
+    {
+        "input": "Summarize this database query result for 'Find discounts that haven't been used yet.':\n\n{\"data\": [{\"discount_id\": 3, \"discount_code\": \"FIRST_ORDER\", \"discount_type\": \"percentage\", \"discount_value\": 20.0, \"start_date\": \"2024-01-01T00:00:00\", \"end_date\": \"2024-12-31T23:59:59\", \"minimum_purchase_amount\": 100.0, \"max_uses\": 1, \"current_uses\": 0}]}",
+        "output": "The discount code 'FIRST_ORDER', a 20% discount for a minimum purchase of $100.00, is available and has not been used yet."
+    },
+    {
+        "input": "Summarize this database query result for 'Find all child categories of 'Clothing'.':\n\n{\"data\": [{\"category_id\": 9, \"category_name\": \"Men's Clothing\"}, {\"category_id\": 10, \"category_name\": \"Women's Clothing\"}, {\"category_id\": 11, \"category_name\": \"Sports Wear\"}]}",
+        "output": "The child categories of 'Clothing' are 'Men's Clothing', 'Women's Clothing', and 'Sports Wear'."
+    },
+    {
+        "input": "Summarize this database query result for 'List all discounts that require a minimum purchase amount of $50 or more.':\n\n{\"data\": [{\"discount_code\": \"NEWYEAR2024\", \"discount_type\": \"percentage\", \"discount_value\": 15.0, \"minimum_purchase_amount\": 500.0}, {\"discount_code\": \"SUMMER10\", \"discount_type\": \"fixed_amount\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 200.0}, {\"discount_code\": \"FIRST_ORDER\", \"discount_type\": \"percentage\", \"discount_value\": 20.0, \"minimum_purchase_amount\": 100.0}, {\"discount_code\": \"TECH_LOVERS\", \"discount_type\": \"percentage\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 1000.0}]}",
+        "output": "The discounts that require a minimum purchase amount of $50 or more are 'NEWYEAR2024' (15% off with a $500 minimum), 'SUMMER10' ($10 off with a $200 minimum), 'FIRST_ORDER' (20% off with a $100 minimum), and 'TECH_LOVERS' (10% off with a $1000 minimum)."
+    },
+    {
+        "input": "Summarize this database query result for 'What are the most frequently used discount codes?':\n\n{\"data\": [{\"discount_code\": \"NEWYEAR2024\", \"current_uses\": 456}, {\"discount_code\": \"SUMMER10\", \"current_uses\": 187}, {\"discount_code\": \"TECH_LOVERS\", \"current_uses\": 84}, {\"discount_code\": \"FIRST_ORDER\", \"current_uses\": 0}]}",
+        "output": "The most frequently used discount codes are 'NEWYEAR2024' with 456 uses, followed by 'SUMMER10' with 187 uses, 'TECH_LOVERS' with 84 uses, and 'FIRST_ORDER' with no uses."
+    },
+    {
+        "input": "Summarize this database query result for 'Retrieve expired discounts.':\n\n{\"data\": [{\"discount_code\": \"NEWYEAR2024\", \"discount_type\": \"percentage\", \"discount_value\": 15.0, \"minimum_purchase_amount\": 500.0}, {\"discount_code\": \"SUMMER10\", \"discount_type\": \"fixed_amount\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 200.0}, {\"discount_code\": \"TECH_LOVERS\", \"discount_type\": \"percentage\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 1000.0}]}",
+        "output": "The expired discounts are 'NEWYEAR2024', which offered a 15% discount with a minimum purchase of $500, 'SUMMER10', a $10 discount for a minimum purchase of $200, and 'TECH_LOVERS', offering a 10% discount for a minimum purchase of $1000."
+    },
+    {
+        "input": "Summarize this database query result for 'Find discounts with more than 10 remaining uses.':\n\n{\"data\": [{\"discount_code\": \"NEWYEAR2024\", \"discount_type\": \"percentage\", \"discount_value\": 15.0, \"minimum_purchase_amount\": 500.0}, {\"discount_code\": \"SUMMER10\", \"discount_type\": \"fixed_amount\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 200.0}, {\"discount_code\": \"TECH_LOVERS\", \"discount_type\": \"percentage\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 1000.0}]}",
+        "output": "The discounts with more than 10 remaining uses are 'NEWYEAR2024', offering a 15% discount for a minimum purchase of $500, 'SUMMER10', providing a $10 discount for a minimum purchase of $200, and 'TECH_LOVERS', offering a 10% discount for a minimum purchase of $1000."
+    },
+    {
+        "input": "Summarize this database query result for 'Get all percentage-based discounts.':\n\n{\"data\": [{\"discount_code\": \"NEWYEAR2024\", \"discount_value\": 15.0, \"minimum_purchase_amount\": 500.0}, {\"discount_code\": \"FIRST_ORDER\", \"discount_value\": 20.0, \"minimum_purchase_amount\": 100.0}, {\"discount_code\": \"TECH_LOVERS\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 1000.0}]}",
+        "output": "The percentage-based discounts available are 'NEWYEAR2024' offering a 15% discount for a minimum purchase of $500, 'FIRST_ORDER' offering a 20% discount for a minimum purchase of $100, and 'TECH_LOVERS' offering a 10% discount for a minimum purchase of $1000."
+    },
+    {
+        "input": "Summarize this database query result for 'Retrieve all fixed amount discounts.':\n\n{\"data\": [{\"discount_code\": \"SUMMER10\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 200.0}]}",
+        "output": "The fixed amount discount available is 'SUMMER10', offering a $10 discount for a minimum purchase of $200."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the discount with code 'SUMMER10'.':\n\n{\"data\": [{\"discount_code\": \"SUMMER10\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 200.0, \"start_date\": \"2024-06-01T00:00:00\", \"end_date\": \"2024-08-31T23:59:59\"}]}",
+        "output": "The discount with code 'SUMMER10' is a fixed amount of $10, available for purchases of $200 or more, valid from June 1, 2024, to August 31, 2024."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the discount with code 'FIRST_ORDER'.':\n\n{\"data\": [{\"discount_code\": \"FIRST_ORDER\", \"discount_value\": 20.0, \"minimum_purchase_amount\": 100.0, \"start_date\": \"2024-01-01T00:00:00\", \"end_date\": \"2024-12-31T23:59:59\", \"max_uses\": 1, \"current_uses\": 0}]}",
+        "output": "The discount with code 'FIRST_ORDER' offers a 20% discount on purchases of $100 or more, valid from January 1, 2024, to December 31, 2024. It can be used only once and has not been used yet."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the discount with code 'TECH_LOVERS'.':\n\n{\"data\": [{\"discount_code\": \"TECH_LOVERS\", \"discount_value\": 10.0, \"minimum_purchase_amount\": 1000.0, \"start_date\": \"2024-02-01T00:00:00\", \"end_date\": \"2024-02-29T23:59:59\", \"max_uses\": 250, \"current_uses\": 84}]}",
+        "output": "The discount with code 'TECH_LOVERS' offers a 10% discount on purchases of $1000 or more, valid from February 1, 2024, to February 29, 2024. It can be used up to 250 times, and 84 uses have been made so far."
+    },
+    {
+        "input": "Summarize this database query result for 'Check if 'FIRST_ORDER' discount has expired.':\n\n{\"data\": [{\"discount_code\": \"FIRST_ORDER\", \"end_date\": \"2024-12-31T23:59:59\"}]}",
+        "output": "The 'FIRST_ORDER' discount has expired, as its end date is set to December 31, 2024."
+    },
+    {
+        "input": "Summarize this database query result for 'Get the discount value of 'TECH_LOVERS'.':\n\n{\"data\": [{\"discount_value\": 10.0}]}",
+        "output": "Discount value is available for the code 'TECH_LOVERS' is 10%."
+    },
+    {
+        "input": "Summarize this database query result for 'Find all reviews with a rating below 5.':\n\n{\"data\": [{\"rating\": 4, \"review_text\": \"Great Android phone, battery life could be better\"}, {\"rating\": 4, \"review_text\": \"Solid laptop for work and light gaming\"}, {\"rating\": 4, \"review_text\": \"Good quality leggings, slightly tight on the waist\"}]}",
+        "output": "There are three reviews with a rating below 5: one for an Android phone, one for a laptop, and one for leggings. Each review provides feedback on the product, including comments on battery life, gaming performance, and fit."
+    },
+    
+    {
+        "input": "Summarize this database query result for 'Find reviews containing the word great.':\n\n{\"data\": [{\"review_id\": 2, \"product_id\": 2, \"user_id\": 3, \"rating\": 4, \"review_text\": \"Great Android phone, battery life could be better\", \"review_date\": \"2024-02-17T15:45:00\", \"helpful_votes\": 16}]}",
+        "output": "There is one review containing the word great, which is for an Android phone. The review mentions that the phone is great, but the battery life could be better."
+    },
+    {
+        "input": "Summarize this database query result for 'Get the most recent 5 reviews.':\n\n{\"data\": [{\"review_id\": 7, \"product_id\": 7, \"user_id\": 3, \"rating\": 5, \"review_text\": \"Incredible gaming PC, handles everything I throw at it!\", \"review_date\": \"2024-02-22T13:40:00\", \"helpful_votes\": 42}, {\"review_id\": 6, \"product_id\": 6, \"user_id\": 1, \"rating\": 4, \"review_text\": \"Good quality leggings, slightly tight on the waist\", \"review_date\": \"2024-02-21T16:25:00\", \"helpful_votes\": 6}, {\"review_id\": 5, \"product_id\": 5, \"user_id\": 4, \"rating\": 5, \"review_text\": \"Comfortable running shoes, perfect fit\", \"review_date\": \"2024-02-20T10:05:00\", \"helpful_votes\": 8}, {\"review_id\": 4, \"product_id\": 4, \"user_id\": 2, \"rating\": 4, \"review_text\": \"Solid laptop for work and light gaming\", \"review_date\": \"2024-02-19T14:10:00\", \"helpful_votes\": 12}, {\"review_id\": 3, \"product_id\": 3, \"user_id\": 5, \"rating\": 5, \"review_text\": \"Best laptop I've ever owned. Performance is top-notch!\", \"review_date\": \"2024-02-18T09:30:00\", \"helpful_votes\": 37}]}",
+        "output": "The most recent 5 reviews include a highly praised gaming PC, a pair of leggings with a slightly tight waist, comfortable running shoes, a solid laptop for work and light gaming, and a top-notch laptop praised for its performance."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the highest-rated product based on average rating.':\n\n{\"data\": [{\"product_id\": 7, \"avg_rating\": 5.0}]}",
+        "output": "The highest-rated product based on average rating is product ID 7, with an average rating of 5.0."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the lowest-rated product based on average rating.':\n\n{\"data\": [{\"product_id\": 2, \"avg_rating\": 4.0}]}",
+        "output": "The lowest-rated product based on average rating is product ID 2, with an average rating of 4.0."
+    },
+    {
+        "input": "Summarize this database query result for 'Get the count of reviews per product.':\n\n{\"data\": [{\"product_id\": 1, \"review_count\": 1}, {\"product_id\": 2, \"review_count\": 1}, {\"product_id\": 3, \"review_count\": 1}, {\"product_id\": 4, \"review_count\": 1}, {\"product_id\": 5, \"review_count\": 1}, {\"product_id\": 6, \"review_count\": 1}, {\"product_id\": 7, \"review_count\": 1}]}",
+        "output": "Each product has received 1 review, with product IDs ranging from 1 to 7."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the longest review text.':\n\n{\"data\": [{\"review_id\": 7, \"product_id\": 7, \"user_id\": 3, \"rating\": 5, \"review_text\": \"Incredible gaming PC, handles everything I throw at it!\", \"review_date\": \"2024-02-22T13:40:00\", \"helpful_votes\": 42}]}",
+        "output": "The longest review text is for the product with ID 7, where the reviewer described it as an Incredible gaming PC, handles everything I throw at it!"
+    },
+    {
+        "input": "Summarize this database query result for 'Find users who have given a 5-star review to product ID 5.':\n\n{\"data\": [{\"user_id\": 4}]}",
+        "output": "The user with ID 4 has given a 5-star review to the product with ID 5"
+    },
+    {
+        "input": "Summarize this database query result for 'Find users who have given a 5-star review to product ID 1.':\n\n{\"data\": [{\"user_id\": 4}]}",
+        "output": "The user with ID 4 has given a 5-star review to the product with ID 1"
+    },
+    {
+        "input": "Summarize this database query result for 'Find users who have given a 5-star review to product ID 3.':\n\n{\"data\": [{\"user_id\": 5}]}",
+        "output": "The user with ID 5 has given a 5-star review to the product with ID 3."
+    },
+    {
+        "input": "Summarize this database query result for 'Find users who have given a 5-star review to product ID 7.':\n\n{\"data\": [{\"user_id\": 3}]}",
+        "output": "The user with ID 3 has given a 5-star review to the product with ID 7."
+    },
+    {
+        "input": "Summarize this database query result for 'Find users who have given more than one review.':\n\n{\"data\": [{\"user_id\": 1, \"review_count\": 2}, {\"user_id\": 3, \"review_count\": 2}]}",
+        "output": "The users with IDs 1 and 3 have each given more than one review."
+    },
+    {
+        "input": "Summarize this database query result for 'Find users whose total spent is less than 1000.':\n\n{\"data\": [{\"user_id\": 2, \"full_name\": \"Emma Smith\", \"total_spent\": 875.5}, {\"user_id\": 4, \"full_name\": \"Sarah Johnson\", \"total_spent\": 350.0}]}",
+        "output": "The users whose total spent is less than 1000 are Emma Smith, who has spent 875.5, and Sarah Johnson, who has spent 350.0."
+    },
+    {
+        "input": "Summarize this database query result for 'Find users whose total spent is more than 2000.':\n\n{\"data\": [{\"user_id\": 3, \"full_name\": \"Michael Chen\", \"total_spent\": 2500.25}]}",
+        "output": "The user whose total spent is more than 2000 is Michael Chen, who has spent 2500.25."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all products from the brand Apple.':\n\n{\"data\": [{\"product_name\": \"iPhone 13 Pro\", \"price\": 999.99, \"stock_quantity\": 150}, {\"product_name\": \"MacBook Pro 16-inch\", \"price\": 2399.99, \"stock_quantity\": 75}]}",
+        "output": "The products from the brand Apple are the iPhone 13 Pro, priced at 999.99 with 150 in stock, and the MacBook Pro 16-inch, priced at 2399.99 with 75 in stock."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all products from the brand Samsung.':\n\n{\"data\": [{\"product_name\": \"Samsung Galaxy S21\", \"price\": 799.99, \"stock_quantity\": 200}]}",
+        "output": "The product from the brand Samsung is the Samsung Galaxy S21, priced at 799.99 with 200 in stock."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all products from the brand Adidas.':\n\n{\"data\": [{\"product_name\": \"Women's Athletic Leggings\", \"price\": 79.99, \"stock_quantity\": 250, \"avg_rating\": 4.6, \"total_reviews\": 110}]}",
+        "output": "The product from the brand 'Adidas' is Women's Athletic Leggings, priced at 79.99 with 250 in stock. It has an average rating of 4.6 from 110 reviews."
+    },
+    {
+        "input": "Summarize this database query result for 'Show me all products from the brand Alienware.':\n\n{\"data\": [{\"product_name\": \"Gaming Desktop PC\", \"price\": 2499.99, \"stock_quantity\": 50, \"avg_rating\": 4.9, \"total_reviews\": 40}]}",
+        "output": "The product from the brand 'Alienware' is the Gaming Desktop PC, priced at 2499.99 with 50 in stock. It has an average rating of 4.9 from 40 reviews."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the most frequently used shipping method.':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"usage_count\": 4}]}",
+        "output": "The most frequently used shipping method is Express Shipping, which has been used 4 times."
+    },
+    {
+        "input": "Summarize this database query result for 'Find users who have used Express Shipping at least once.':\n\n{\"data\": [{\"user_id\": 1}, {\"user_id\": 2}, {\"user_id\": 3}, {\"user_id\": 5}]}",
+        "output": "Users with IDs 1, 2, 3, and 5 have used Express Shipping at least once."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total revenue generated per shipping method.':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"total_revenue\": 7039.92}, {\"shipping_method\": \"Standard Shipping\", \"total_revenue\": 1189.96}]}",
+        "output": "The total revenue generated from Express Shipping is $7,039.92, while Standard Shipping has generated $1,189.96."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the shipping method used for the most expensive order.':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"total_amount\": 3199.98}]}",
+        "output": "The most expensive order, totaling $3,199.98, was shipped using Express Shipping."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the least frequently used shipping method.':\n\n{\"data\": [{\"shipping_method\": \"Standard Shipping\", \"usage_count\": 3}]}",
+        "output": "The least frequently used shipping method is Standard Shipping, with a total of 3 usages."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total number of items sold.':\n\n{\"data\": [{\"total_items_sold\": 13.0}]}",
+        "output": "The total number of items sold is 13."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the shipping method with the highest total revenue.':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"total_revenue\": 7039.92}]}",
+        "output": "The shipping method with the highest total revenue is 'Express Shipping', with a total revenue of $7039.92."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total revenue from orders using Express Shipping.':\n\n{\"data\": [{\"total_revenue\": 7039.92}]}",
+        "output": "The total revenue from orders using 'Express Shipping' is $7039.92."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the number of users who have only used one shipping method.':\n\n{\"data\": [{\"single_method_users\": 3}]}",
+        "output": "There are 3 users who have only used one shipping method."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the shipping method with the highest average order value.':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"avg_order_value\": 1759.98}]}",
+        "output": "The shipping method with the highest average order value is 'Express Shipping,' with an average order value of 1759.98."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the percentage of orders using each shipping method.':\n\n{\"data\": [{\"shipping_method\": \"Express Shipping\", \"percentage\": 57.14286}, {\"shipping_method\": \"Standard Shipping\", \"percentage\": 42.85714}]}",
+        "output": "The percentage of orders using 'Express Shipping' is 57.14%, while 'Standard Shipping' accounts for 42.86% of the orders."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the most frequently purchased product.':\n\n{\"data\": [{\"product_id\": 6, \"total_sold\": 3.0}]}",
+        "output": "The most frequently purchased product is product ID 6, with a total of 3 units sold."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total revenue generated from order items.':\n\n{\"data\": [{\"total_revenue\": 13999.87}]}",
+        "output": "The total revenue generated from order items is $13,999.87."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total revenue generated by each product.':\n\n{\"data\": [{\"product_id\": 3, \"total_revenue\": 4799.98}, {\"product_id\": 4, \"total_revenue\": 3599.98}, {\"product_id\": 7, \"total_revenue\": 2499.99}, {\"product_id\": 2, \"total_revenue\": 1599.98}, {\"product_id\": 1, \"total_revenue\": 999.99}, {\"product_id\": 5, \"total_revenue\": 259.98}, {\"product_id\": 6, \"total_revenue\": 239.97}]}",
+        "output": "The total revenue generated by each product is as follows: Product ID 3 has generated $4799.98, Product ID 4 has generated $3599.98, Product ID 7 has generated $2499.99, Product ID 2 has generated $1599.98, Product ID 1 has generated $999.99, Product ID 5 has generated $259.98, and Product ID 6 has generated $239.97."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total quantity sold per product.':\n\n{\"data\": [{\"product_id\": 1, \"total_quantity_sold\": 1.0}, {\"product_id\": 2, \"total_quantity_sold\": 2.0}, {\"product_id\": 3, \"total_quantity_sold\": 2.0}, {\"product_id\": 4, \"total_quantity_sold\": 2.0}, {\"product_id\": 5, \"total_quantity_sold\": 2.0}, {\"product_id\": 6, \"total_quantity_sold\": 3.0}, {\"product_id\": 7, \"total_quantity_sold\": 1.0}]}",
+        "output": "The total quantity sold per product is as follows: product 1 has 1 unit sold, product 2 has 2 units sold, product 3 has 2 units sold, product 4 has 2 units sold, product 5 has 2 units sold, product 6 has 3 units sold, and product 7 has 1 unit sold."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the order with the most distinct products.':\n\n{\"data\": [{\"order_id\": 5, \"unique_products\": 2}]}",
+        "output": "The order with the most distinct products is order 5, which contains 2 unique products."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the most expensive order item (by total price).':\n\n{\"data\": [{\"order_item_id\": 6, \"order_id\": 3, \"product_id\": 7, \"total_price\": 2499.99}]}",
+        "output": "The most expensive order item, by total price, was for product 7 in order 3, with a total price of $2499.99."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the most recent order.':\n\n{\"data\": [{\"order_id\": 7, \"user_id\": 2, \"order_date\": \"2024-02-21T15:40:00\", \"total_amount\": 209.98, \"order_status\": \"shipped\", \"shipping_method\": \"Express Shipping\", \"payment_method\": \"Google Pay\"}]}",
+        "output": "The most recent order was placed on February 21, 2024, by user 2, with a total amount of $209.98. The order was shipped via Express Shipping and paid using Google Pay. The order status is marked as 'shipped.'"
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total revenue from all orders.':\n\n{\"data\": [{\"total_revenue\": 8229.88}]}",
+        "output": "The total revenue from all orders is $8,229.88."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the number of orders placed per month.':\n\n{\"data\": [{\"month\": \"2024-02\", \"order_count\": 7}]}",
+        "output": "In February 2024, a total of 7 orders were placed."
+    },
+    {
+        "input": "Summarize this database query result for 'Find the total revenue per month.':\n\n{\"data\": [{\"month\": \"2024-02\", \"revenue\": 8229.88}]}",
+        "output": "In February 2024, the total revenue generated was $8,229.88."
+    },
+    {
+        "input": "Summarize this database query result for 'Find order IDs that appear more than once in the order_items table.':\n\n{\"data\": [{\"order_id\": 1}, {\"order_id\": 2}, {\"order_id\": 3}, {\"order_id\": 5}, {\"order_id\": 7}]}",
+        "output": "The order IDs that appear more than once in the order_items table are 1, 2, 3, 5, and 7."
+      },
+      {
+        "input": "Summarize this database query result for 'Retrieve all items for order ID 9999.':\n\n{\"data\": [{\"message\": \"No data found for query\"}]}",
+        "output": "No items for order ID 9999."
+      },
+      {
+        "input": "Summarize this database query result for 'Select all order items with a subtotal greater than 0.':\n\n{\"data\": [{\"order_item_id\": 1, \"order_id\": 1, \"product_id\": 1, \"quantity\": 1, \"unit_price\": 999.99, \"subtotal\": 999.99}, {\"order_item_id\": 2, \"order_id\": 1, \"product_id\": 5, \"quantity\": 1, \"unit_price\": 129.99, \"subtotal\": 129.99}, {\"order_item_id\": 3, \"order_id\": 2, \"product_id\": 6, \"quantity\": 2, \"unit_price\": 79.99, \"subtotal\": 159.98}, {\"order_item_id\": 4, \"order_id\": 2, \"product_id\": 4, \"quantity\": 1, \"unit_price\": 1799.99, \"subtotal\": 1799.99}, {\"order_item_id\": 5, \"order_id\": 3, \"product_id\": 3, \"quantity\": 1, \"unit_price\": 2399.99, \"subtotal\": 2399.99}, {\"order_item_id\": 6, \"order_id\": 3, \"product_id\": 7, \"quantity\": 1, \"unit_price\": 2499.99, \"subtotal\": 2499.99}, {\"order_item_id\": 7, \"order_id\": 4, \"product_id\": 5, \"quantity\": 1, \"unit_price\": 129.99, \"subtotal\": 129.99}, {\"order_item_id\": 8, \"order_id\": 5, \"product_id\": 2, \"quantity\": 1, \"unit_price\": 799.99, \"subtotal\": 799.99}, {\"order_item_id\": 9, \"order_id\": 5, \"product_id\": 3, \"quantity\": 1, \"unit_price\": 2399.99, \"subtotal\": 2399.99}, {\"order_item_id\": 10, \"order_id\": 6, \"product_id\": 2, \"quantity\": 1, \"unit_price\": 799.99, \"subtotal\": 799.99}, {\"order_item_id\": 11, \"order_id\": 7, \"product_id\": 4, \"quantity\": 1, \"unit_price\": 1799.99, \"subtotal\": 1799.99}, {\"order_item_id\": 12, \"order_id\": 7, \"product_id\": 6, \"quantity\": 1, \"unit_price\": 79.99, \"subtotal\": 79.99}]}",
+        "output": "There are 12 order items with a subtotal greater than $0."
+      }  
+      
+]
